@@ -371,7 +371,7 @@ DrillSyeBoard = { --Only 1 gate
 }
 
 TyrantoRexBoard = {
-	{{NT.ST, CN.R}, {NT.I, CN.DR, 0}, {NT.I, CN.R, 2}, {NT.I, CN.R, 3}, {NT.I, CN.R, 4}, {NT.I, CN.DR, 5}},
+	{{NT.ST, CN.R}, {NT.I, CN.DR, 0}, {NT.I, CN.R, 2}, {NT.I, CN.R, 3}, {NT.I, CN.R, 4}, {NT.I, CN.D, 5}},
 	{{NT.N}, {NT.I, CN.D, 1}, {NT.N}, {NT.N}, {NT.N}, {NT.ITG, CN.DR}, {NT.I, CN.N, 11}},
 	{{NT.N}, {NT.ITG, CN.R}, {NT.I, CN.R, 6}, {NT.I, CN.DR, 7}, {NT.I, CN.N, 8}, {NT.I, CN.D, 12}},
 	{{NT.N}, {NT.N}, {NT.N}, {NT.I, CN.D, 9}, {NT.N}, {NT.I, CN.R, 13}, {NT.I, CN.D, 14}},
