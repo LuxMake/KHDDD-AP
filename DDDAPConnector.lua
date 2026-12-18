@@ -162,6 +162,7 @@ Configs = {
   VanillaLevels = false,
   EmblemReqs = 0,
   EnergyLink = false,
+  LinkBoardSanity = 2, --Vanilla boards by default
 
   GotSlotData = false
 }
@@ -1016,8 +1017,8 @@ function makeDummyItem()
     WriteArray(MemoryAddresses.chestDataR[gameVer]+0x1A+(8*i), ItemOverwrite.dummyId)
   end
 
-  --Replace link board data with dummy
-  LBoard:FillBoardRewards()
+  --Replace link board data with dummy MOVED TO CONFIGTASK
+  --LBoard:FillBoardRewards()
 
   --Overwrite unused Key Items for AP specific items
   local _nameSize = 10 --Number of characters per name

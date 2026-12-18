@@ -23,7 +23,8 @@ ConfigTask.SlotDataTypes = {
   EmblemReqs = 14,
   GateReqs = 15,
   DropGage = 16,
-  EnergyLink = 17
+  EnergyLink = 17,
+  LinkBoardSanity = 18
 }
 
 function ConfigTask:ParseSlotData(slotType, msgVal)
@@ -64,7 +65,19 @@ function ConfigTask:ParseSlotData(slotType, msgVal)
     	self:SetDrop(msgVal)
     elseif slotType == self.SlotDataTypes.EnergyLink then
     	self:SetEnergyLink(msgVal)
+    elseif slotType == self.SlotDataTypes.LinkBoardSanity then
+    	self:SetLinkBoardSanity(msgVal)
     end
+end
+
+local _rewardTblPatched = false
+function ConfigTask:SetLinkBoardSanity(msgVal)
+	Configs.LinkBoardSanity = tonumber(msgVal[1])
+	ConsolePrint("Set Link Board Sanity to "..msgVal[1])
+	if Configs.LinkBoardSanity < 2 and not _rewardTblPatched then --Need to make rewards dummies
+		LBoard:FillBoardRewards()
+		_rewardTblPatched = true
+	end
 end
 
 function ConfigTask:SetEnergyLink(msgVal)

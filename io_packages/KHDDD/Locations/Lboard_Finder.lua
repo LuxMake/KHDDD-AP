@@ -557,6 +557,9 @@ function LBoardFinder:FindMenuTask(vTable)
 end
 
 function LBoardFinder:InSpiritMenu()
+	if Configs.LinkBoardSanity == 2 then --Never try to overwrite lboard on vanilla boards
+		return false
+	end
 	return self:FindMenuTask(_modeRootVtable) ~= nil
 end
 
