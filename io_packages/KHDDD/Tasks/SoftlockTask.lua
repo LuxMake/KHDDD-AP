@@ -10,6 +10,78 @@ function SoftlockTask:PreventSoftlocks()
 	self:LockSkyscraper()
 end
 
+function SoftlockTask:ResetStoryProg(world, character)
+	if world == 1 then --tt1
+		if character == 0 then
+			WriteInt(WorldFlags.traverseTown.sora.story[gameVer], 0)
+			WriteShort(WorldFlags.traverseTown.sora.story[gameVer], 0x0101)
+			WriteByte(WorldFlags.traverseTown.sora.story[gameVer], 0x11) --Unlock world map
+		else
+			WriteInt(WorldFlags.traverseTown.riku.story[gameVer], 0)
+			WriteShort(WorldFlags.traverseTown.riku.story[gameVer], 0x0101)
+			WriteByte(WorldFlags.traverseTown.riku.story[gameVer], 0x31) --Unlock world map
+		end
+	elseif world == 2 then --tt2
+		if character == 0 then
+			WriteArray(WorldFlags.traverseTown.sora.story[gameVer]+0x04, {0x00, 0x00, 0x00, 0x00})
+			local _tt2Val = ReadByte(WorldFlags.traverseTown.sora.story[gameVer]+0x03)
+			if _tt2Val >= 0x40 then --Revoke tt2 acccess to later re-grant if the player has it
+				WriteByte(WorldFlags.traverseTown.sora.story[gameVer]+0x03, _tt2Val-0x40)
+			end
+		else
+			WriteArray(WorldFlags.traverseTown.riku.story[gameVer]+0x03, {0x00, 0x00, 0x00, 0x00, 0x00, 0x00})
+		end
+	elseif world == 4 then --cotm; skip 3 as that's rejected in ap world
+		if character == 0 then
+			WriteInt(WorldFlags.countryOfMusketeers.sora.story[gameVer], 0)
+			WriteShort(WorldFlags.countryOfMusketeers.sora.story[gameVer], 0x0101)
+		else
+			WriteInt(WorldFlags.countryOfMusketeers.riku.story[gameVer], 0)
+			WriteShort(WorldFlags.countryOfMusketeers.riku.story[gameVer], 0x0101)
+		end
+	elseif world == 5 then --sos
+		if character == 0 then
+			WriteInt(WorldFlags.symphonyOfSorcery.sora.story[gameVer], 0)
+			WriteShort(WorldFlags.symphonyOfSorcery.sora.story[gameVer], 0x0101)
+		else
+			WriteInt(WorldFlags.symphonyOfSorcery.riku.story[gameVer], 0)
+			WriteShort(WorldFlags.symphonyOfSorcery.riku.story[gameVer], 0x0101)
+		end
+	elseif world == 6 then --pp
+		if character == 0 then
+			WriteInt(WorldFlags.prankstersParadise.sora.story[gameVer], 0)
+			WriteShort(WorldFlags.prankstersParadise.sora.story[gameVer], 0x0101)
+		else
+			WriteInt(WorldFlags.prankstersParadise.riku.story[gameVer], 0)
+			WriteShort(WorldFlags.prankstersParadise.riku.story[gameVer], 0x0101)
+		end
+	elseif world == 8 then --lcdc
+		if character == 0 then
+			WriteInt(WorldFlags.laCiteDesCloches.sora.story[gameVer], 0)
+			WriteShort(WorldFlags.laCiteDesCloches.sora.story[gameVer], 0x0101)
+		else
+			WriteInt(WorldFlags.laCiteDesCloches.riku.story[gameVer], 0)
+			WriteShort(WorldFlags.laCiteDesCloches.riku.story[gameVer], 0x0101)
+		end
+	elseif world == 9 then --tg
+		if character == 0 then
+			WriteInt(WorldFlags.theGrid.sora.story[gameVer], 0)
+			WriteShort(WorldFlags.theGrid.sora.story[gameVer], 0x0101)
+		else
+			WriteInt(WorldFlags.theGrid.riku.story[gameVer], 0)
+			WriteShort(WorldFlags.theGrid.riku.story[gameVer], 0x0101)
+		end
+	elseif world == 10 then --twtnw
+		if character == 0 then
+			WriteInt(WorldFlags.theWorldThatNeverWas.sora.story[gameVer], 0)
+			WriteShort(WorldFlags.theWorldThatNeverWas.sora.story[gameVer], 0x0101)
+		else
+			WriteInt(WorldFlags.theWorldThatNeverWas.riku.story[gameVer], 0)
+			WriteShort(WorldFlags.theWorldThatNeverWas.riku.story[gameVer], 0x0101)
+		end
+	end
+end
+
 function SoftlockTask:LockSkyscraper()
 	if roomInfo[2] == 0x0D then
 		if not Configs.FastGoMode and roomInfo[1] == 0x0A then

@@ -1527,6 +1527,8 @@ function HandleMessage(msg)
           Configs.Droplink = false
         end
       end
+    elseif _cmdId == 5 then --Story prog reset
+      SoftlockTask:ResetStoryProg(tonumber(msg.values[2]), tonumber(msg.values[3]))
     end
   elseif msg.type == MessageTypes.Deathlink then
     local _deathTime = msg.values[1]
