@@ -603,10 +603,6 @@ function PatchTask:RemoteBoardRewards(spiritId, nodeNum, itemName, playerName)
 	local _spiritId = tonumber(spiritId)
 	local _nodeNum = tonumber(nodeNum)
 
-	if _spiritId == nil then --No actual message data was received
-		return
-	end
-
 	if LBoard.SpiritItems[_spiritId] == nil then
 		LBoard.SpiritItems[_spiritId] = {}
 	end
