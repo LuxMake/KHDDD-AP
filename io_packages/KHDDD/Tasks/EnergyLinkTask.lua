@@ -33,7 +33,7 @@ EnergyLinkTask.BankedEnergy = 0
 
 EnergyLinkTask.UsingItem = false
 
-local _dp = {0xA98024} --TODO: EGS
+local _dp = {0xA98024, 0xA978A4}
 local _bonusFlagByte = 0x1D --Flag word follows the dropPtr global
 local _bonusFlag = 0x40
 
@@ -50,7 +50,7 @@ end
 
 function EnergyLinkTask:Init()
 	--Nop drop me not restoration
-	local _dropMeNop = {0x2DE409} --TODO: EGS
+	local _dropMeNop = {0x2DE409, 0x2DE3A9}
 
 	--Prevent drop-me-nots/nevers from restoring drop gauge 
 	WriteArray(_dropMeNop[gameVer], {0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x76, 0x08, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90})
@@ -241,7 +241,7 @@ function EnergyLinkTask:ItemUsed(itemId)
 end
 
 function EnergyLinkTask:DropMeNopCheck()
-	local _animPtr = {0xA37DB8} --TODO: EGS
+	local _animPtr = {0xA37DB8, 0xA37638}
 	local _animQueueVal = ReadByte(GetPointer(_animPtr[gameVer], 0x570)+0x142, true)
 	if not self.UsingItem then
 		if _animQueueVal == 0x7A or _animQueueVal == 0x7B then
